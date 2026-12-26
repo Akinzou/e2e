@@ -69,7 +69,8 @@ function processGroupRunning(child: ChildProcess): boolean {
   } catch {
     return false;
   }
-  return process.platform !== 'linux' || !onlyZombies(child.pid);
+  if (process.platform !== 'linux' || (child.exitCode === null && child.signalCode === null)) return true;
+  return !onlyZombies(child.pid);
 }
 
 function onlyZombies(group: number): boolean {
